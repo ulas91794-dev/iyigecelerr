@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi Geceler, Tatlı Rüyalar 🌙</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            transition: background-color 1s ease;
+        }
+        .cute-title {
+            font-family: 'Fredoka One', cursive;
+        }
+        /* Gökyüzü arka planı */
+        .sky-bg {
+            background: radial-gradient(circle at bottom, #1e1b4b 0%, #0f172a 100%);
+        }
+        /* Uyku modu karartması */
+        .sleep-mode {
+            background-color: #020617 !important;
+        }
+        /* Yıldız parıldama animasyonu */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .twinkle-star {
+            animation: twinkle 3s infinite ease-in-out;
+        }
+        /* Bulut ve nefes animasyonu */
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        .breathing-cloud {
+            animation: breathe 5s infinite ease-in-out;
+        }
+        /* Uyku zZz baloncukları */
+        @keyframes zzz {
+            0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translate(20px, -40px) scale(1.2); opacity: 0; }
+        }
+        .zzz-text {
+            animation: zzz 4s infinite linear;
+        }
+    </style>
+</head>
+<body class="sky-bg min-h-screen flex flex-col items-center justify-between p-4 md:p-6 select-none relative">
+
+    <!-- Gökyüzündeki Twinkling Arka Plan Yıldızları -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" id="bg-stars">
+        <!-- JS ile doldurulacak -->
+    </div>
+
+    <!-- Üst Menü ve Işık Şalteri -->
+    <header class="w-full max-w-2xl flex justify-between items-center z-10 my-4 px-4">
+        <div class="flex items-center gap-2">
+            <span class="text-yellow-200 text-3xl animate-bounce">🌙</span>
+            <span class="cute-title text-pink-300 text-lg md:text-xl tracking-wider">Tatlı Rüyalar Kulübü</span>
+        </div>
+        <!-- Işık Kapatma Şalteri -->
+        <button onclick="toggleLights()" id="btn-lights" class="px-4 py-2 bg-indigo-900/80 hover:bg-indigo-800 text-yellow-200 text-sm font-bold rounded-full transition-all border border-indigo-700/50 flex items-center gap-2 shadow-lg">
+            <i class="fa-solid fa-lightbulb"></i> <span>Işıkları Kapat</span>
+        </button>
+    </header>
+
+    <!-- Ana Kart -->
+    <main class="w-full max-w-xl bg-slate-900/80 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-indigo-500/30 p-6 md:p-8 text-center relative z-10 transition-all duration-1000" id="main-card">
+        
+        <!-- Tatlı Başlık -->
+        <h2 class="cute-title text-3xl md:text-4xl text-indigo-200 mb-2" id="main-heading">
+            Huzurlu Geceler... ✨
+        </h2>
+        <p class="text-slate-300 text-sm md:text-base mb-6" id="sub-heading">
+            Günün tüm yorgunluğunu geride bırakma ve tatlı bir uykuya dalma vakti geldi.
+        </p>
+
+        <!-- Uyku Arkadaşı Alanı (Büyük Görsel) -->
+        <div class="relative bg-slate-950/70 rounded-2xl p-6 border border-indigo-950 shadow-inner flex flex-col items-center justify-center mb-6 h-64 md:h-72">
+            <!-- zZz Animasyonları -->
+            <span class="zzz-text absolute text-pink-300 font-bold text-xl right-[30%] top-[25%]" style="animation-delay: 0s;">z</span>
+            <span class="zzz-text absolute text-pink-300 font-bold text-2xl right-[25%] top-[15%]" style="animation-delay: 1.3s;">Z</span>
+            <span class="zzz-text absolute text-pink-400 font-bold text-3xl right-[18%] top-[8%]" style="animation-delay: 2.6s;">z</span>
+
+            <!-- 1. UYKUDAKİ AYICIK (Varsayılan) -->
+            <div id="companion-bear" class="w-full h-full flex flex-col items-center justify-center">
+                <svg viewBox="0 0 200 160" class="w-44 h-44 drop-shadow-[0_0_15px_rgba(251,207,232,0.1)]">
+                    <!-- Kulaklar -->
+                    <circle cx="50" cy="50" r="22" fill="#d97706" />
+                    <circle cx="50" cy="50" r="12" fill="#fbcfe8" />
+                    <circle cx="150" cy="50" r="22" fill="#d97706" />
+                    <circle cx="150" cy="50" r="12" fill="#fbcfe8" />
+                    <!-- Uyku Şapkası -->
+                    <path d="M 70,35 Q 100,-10 130,35 Z" fill="#ec4899" />
+                    <circle cx="100" cy="-5" r="8" fill="#ffffff" />
+                    <!-- Kafa -->
+                    <circle cx="100" cy="90" r="55" fill="#f59e0b" />
+                    <!-- Kapalı Mutlu Gözler (Uykulu) -->
+                    <path d="M 65,85 Q 75,95 85,85" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M 115,85 Q 125,95 135,85" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Pembe Yanaklar -->
+                    <ellipse cx="60" cy="105" rx="8" ry="5" fill="#ec4899" opacity="0.6"/>
+                    <ellipse cx="140" cy="105" rx="8" ry="5" fill="#ec4899" opacity="0.6"/>
+                    <!-- Ağız & Burun Alanı -->
+                    <ellipse cx="100" cy="105" rx="16" ry="12" fill="#fef3c7"/>
+                    <polygon points="100,103 94,97 106,97" fill="#78350f"/>
+                    <path d="M 94,106 Q 100,112 106,106" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Battaniye -->
+                    <path d="M 40,135 Q 100,115 160,135 L 160,160 L 40,160 Z" fill="#06b6d4" />
+                    <path d="M 45,135 Q 100,120 155,135" fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="5,5"/>
+                </svg>
+                <p class="text-pink-200 text-xs mt-1 font-semibold">Tombiş Ayıcık mışıl mışıl rüyalar görüyor... 🧸</p>
+            </div>
+
+            <!-- 2. UYKUDAKİ KEDİ (Gizli) -->
+            <div id="companion-kitten" class="w-full h-full flex flex-col items-center justify-center hidden">
+                <svg viewBox="0 0 200 160" class="w-44 h-44 drop-shadow-[0_0_15px_rgba(251,207,232,0.1)]">
+                    <!-- Kulaklar -->
+                    <polygon points="45,65 30,20 75,50" fill="#cbd5e1" stroke-linejoin="round"/>
+                    <polygon points="155,65 170,20 125,50" fill="#cbd5e1" stroke-linejoin="round"/>
+                    <!-- Kafa -->
+                    <circle cx="100" cy="90" r="50" fill="#f1f5f9" />
+                    <!-- Kapalı Mutlu Gözler -->
+                    <path d="M 68,88 Q 78,98 88,88" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M 112,88 Q 122,98 132,88" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Yanaklar -->
+                    <circle cx="62" cy="102" r="6" fill="#f472b6" opacity="0.6"/>
+                    <circle cx="138" cy="102" r="6" fill="#f472b6" opacity="0.6"/>
+                    <!-- Burun ve Bıyıklar -->
+                    <polygon points="100,98 96,93 104,93" fill="#f472b6"/>
+                    <line x1="55" y1="102" x2="35" y2="98" stroke="#cbd5e1" stroke-width="3"/>
+                    <line x1="55" y1="109" x2="32" y2="112" stroke="#cbd5e1" stroke-width="3"/>
+                    <line x1="145" y1="102" x2="165" y2="98" stroke="#cbd5e1" stroke-width="3"/>
+                    <line x1="145" y1="109" x2="168" y2="112" stroke="#cbd5e1" stroke-width="3"/>
+                    <!-- Battaniye -->
+                    <path d="M 40,130 Q 100,110 160,130 L 160,160 L 40,160 Z" fill="#a78bfa" />
+                    <circle cx="70" cy="145" r="3" fill="#ddd6fe"/>
+                    <circle cx="100" cy="140" r="3" fill="#ddd6fe"/>
+                    <circle cx="130" cy="145" r="3" fill="#ddd6fe"/>
+                </svg>
+                <p class="text-purple-200 text-xs mt-1 font-semibold">Minik Kedi mırıl mırıl rüyalarda... 🐱</p>
+            </div>
+
+            <!-- 3. UYKUDAKİ TAVŞAN (Gizli) -->
+            <div id="companion-bunny" class="w-full h-full flex flex-col items-center justify-center hidden">
+                <svg viewBox="0 0 200 160" class="w-44 h-44 drop-shadow-[0_0_15px_rgba(251,207,232,0.1)]">
+                    <!-- Kulaklar (Yatık) -->
+                    <ellipse cx="60" cy="50" rx="35" ry="12" fill="#fee2e2" transform="rotate(35 60 50)"/>
+                    <ellipse cx="140" cy="50" rx="35" ry="12" fill="#fee2e2" transform="rotate(-35 140 50)"/>
+                    <!-- Kafa -->
+                    <circle cx="100" cy="95" r="48" fill="#fef2f2" />
+                    <!-- Gözler -->
+                    <path d="M 70,95 Q 80,103 90,95" fill="none" stroke="#991b1b" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M 110,95 Q 120,103 130,95" fill="none" stroke="#991b1b" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Burun ve Diş -->
+                    <polygon points="100,103 96,99 104,99" fill="#f43f5e"/>
+                    <rect x="98" y="107" width="4" height="4" fill="#ffffff" stroke="#991b1b" stroke-width="1.5"/>
+                    <!-- Yanaklar -->
+                    <circle cx="63" cy="107" r="7" fill="#fda4af" opacity="0.6"/>
+                    <circle cx="137" cy="107" r="7" fill="#fda4af" opacity="0.6"/>
+                    <!-- Battaniye -->
+                    <path d="M 45,135 Q 100,118 155,135 L 155,160 L 45,160 Z" fill="#f43f5e" />
+                    <path d="M 50,135 Q 100,123 150,135" fill="none" stroke="#fecdd3" stroke-width="3" stroke-dasharray="6,6"/>
+                </svg>
+                <p class="text-rose-200 text-xs mt-1 font-semibold">Tavşancık havuçlu rüyalara daldı bile... 🐰</p>
+            </div>
+        </div>
+
+        <!-- Arkadaş Seçim Butonları -->
+        <div class="flex justify-center gap-3 mb-6"><button onclick="switchCompanion('bear')" class="px-4 py-1.5 bg-amber-500/20 hover:bg-amber-500/40 text-amber-200 rounded-full text-xs font-bold transition-all border border-amber-500/30">🧸 Ayıcık</button>
+            <button onclick="switchCompanion('kitten')" class="px-4 py-1.5 bg-slate-500/20 hover:bg-slate-500/40 text-slate-200 rounded-full text-xs font-bold transition-all border border-slate-500/30">🐱 Kedicik</button>
+            <button onclick="switchCompanion('bunny')" class="px-4 py-1.5 bg-rose-500/20 hover:bg-rose-500/40 text-rose-200 rounded-full text-xs font-bold transition-all border border-rose-500/30">🐰 Tavşancık</button>
+        </div>
+
+        <!-- İnteraktif Etkinlikler -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+            
+            <!-- Ninni Kutusu (Melodi Çalar) -->
+            <div class="p-4 bg-indigo-950/40 rounded-2xl border border-indigo-900/50 flex flex-col items-center justify-between">
+                <div>
+                    <h4 class="font-bold text-pink-300 text-sm flex items-center gap-1.5 justify-center mb-1">
+                        <i class="fa-solid fa-music"></i> Ninni Kutusu
+                    </h4>
+                    <p class="text-slate-400 text-[11px] leading-tight">Yumuşacık tınılarla beynini sakinleştir.</p>
+                </div>
+                <button onclick="playLullaby()" id="btn-lullaby" class="mt-3 w-full py-2 bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-bold text-xs rounded-xl shadow-md hover:scale-105 active:scale-95 transition-all">
+                    🎵 Melodiyi Başlat
+                </button>
+            </div>
+
+            <!-- Rahatlatıcı Nefes Bulutu -->
+            <div class="p-4 bg-teal-950/40 rounded-2xl border border-teal-900/50 flex flex-col items-center justify-between">
+                <div>
+                    <h4 class="font-bold text-teal-300 text-sm flex items-center gap-1.5 justify-center mb-1">
+                        <i class="fa-solid fa-cloud"></i> Nefes Arkadaşı
+                    </h4>
+                    <p class="text-slate-400 text-[11px] leading-tight">Yavaşça genişleyen bulutla birlikte nefes al.</p>
+                </div>
+                <!-- Nefes Bulutu Animasyonlu Alanı -->
+                <div class="mt-3 flex items-center justify-center gap-2 w-full">
+                    <div id="breathe-cloud" class="breathing-cloud w-10 h-10 bg-teal-200 rounded-full flex items-center justify-center shadow-lg shadow-teal-500/20">
+                        <span class="text-xs">💨</span>
+                    </div>
+                    <span id="breathe-text" class="text-xs font-bold text-teal-200">Nefes al...</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Yıldız Tozu Bırak (Dilek Tut) Kutusu -->
+        <div class="mt-6 p-4 bg-sky-950/30 rounded-2xl border border-sky-900/40 text-center">
+            <h4 class="font-bold text-sky-300 text-sm mb-1 flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-star"></i> Geceye Bir Dilek Bırak
+            </h4>
+            <p class="text-slate-400 text-xs mb-3">Aşağıya dileğini yaz, "Gökyüzüne Gönder"e bas ve yıldızını izle!</p>
+            <div class="flex gap-2">
+                <input type="text" id="wish-input" placeholder="Rüyamda seni göreyim..." class="flex-1 bg-slate-900 border border-sky-800 text-sky-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-sky-500">
+                <button onclick="sendWish()" class="px-4 py-1.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs rounded-xl transition-all">
+                    Gönder ✨
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Dilek Yıldızları Paneli (Geçici Bildirimler) -->
+    <div id="wish-toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-indigo-900/90 text-yellow-100 text-xs py-2.5 px-5 rounded-full border border-indigo-500 shadow-xl pointer-events-none opacity-0 transition-opacity duration-500 z-50">
+        <!-- JS ile dolacak -->
+    </div>
+
+    <!-- Alt Kısım Sevgi Notu -->
+    <footer class="text-center my-4 text-indigo-400 text-xs z-10 bg-slate-950/50 backdrop-blur-sm py-2 px-6 rounded-full border border-indigo-950">
+        Tüm güzel rüyalar bu gece seninle olsun 💫 Tatlı Uykular!
+    </footer>
+
+    <!-- JavaScript Kodları -->
+    <script>
+        // Arka Plana Yıldızlar Ekleme
+        const bgStarsContainer = document.getElementById('bg-stars');
+        const starCount = 60;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'absolute bg-white rounded-full twinkle-star';
+            
+            // Rastgele boyut (1px ile 3px arası)
+            const size = Math.random() * 2.5 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            
+            // Rastgele konum
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            
+            // Rastgele gecikme süresi (animasyonların aynı anda oynamaması için)
+            star.style.animationDelay = `${Math.random() * 5}s`;
+            star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            
+            bgStarsContainer.appendChild(star);
+        }
+
+        // Arkadaş Değiştirme
+        function switchCompanion(type) {
+            document.getElementById('companion-bear').classList.add('hidden');
+            document.getElementById('companion-kitten').classList.add('hidden');
+            document.getElementById('companion-bunny').classList.add('hidden');
+
+            if (type === 'bear') {
+                document.getElementById('companion-bear').classList.remove('hidden');
+            } else if (type === 'kitten') {
+                document.getElementById('companion-kitten').classList.remove('hidden');
+            } else if (type === 'bunny') {
+                document.getElementById('companion-bunny').classList.remove('hidden');
+            }
+        }
+
+        // Işıkları Kapatma (Gece Modu)
+        let isDimmed = false;
+        function toggleLights() {
+            isDimmed = !isDimmed;
+            const body = document.body;
+            const mainCard = document.getElementById('main-card');
+            const btn = document.getElementById('btn-lights');
+            const mainHeading = document.getElementById('main-heading');
+            const subHeading = document.getElementById('sub-heading');
+
+            if (isDimmed) {
+                body.classList.add('sleep-mode');
+                mainCard.classList.add('bg-slate-950/30', 'border-indigo-950/50');
+                mainCard.classList.remove('bg-slate-900/80');
+                btn.innerHTML = `<i class="fa-regular fa-lightbulb"></i> <span>Işıkları Aç</span>`;
+                btn.classList.replace('bg-indigo-900/80', 'bg-yellow-500/20');
+                mainHeading.textContent = "Şşş... İyi Uykular... 😴";
+                subHeading.textContent = "Işıklar kapandı, rüya zamanı yaklaşıyor.";
+            } else {
+                body.classList.remove('sleep-mode');
+                mainCard.classList.remove('bg-slate-950/30', 'border-indigo-950/50');
+                mainCard.classList.add('bg-slate-900/80');
+                btn.innerHTML = `<i class="fa-solid fa-lightbulb"></i> <span>Işıkları Kapat</span>`;
+                btn.classList.replace('bg-yellow-500/20', 'bg-indigo-900/80');
+                mainHeading.textContent = "Huzurlu Geceler... ✨";
+                subHeading.textContent = "Günün tüm yorgunluğunu geride bırakma ve tatlı bir uykuya dalma vakti geldi.";
+            }
+        }
+
+        // Nefes Arkadaşı Metin Döngüsü
+        const breatheText = document.getElementById('breathe-text');
+        setInterval(() => {
+            if (breatheText.textContent === "Nefes al...") {
+                breatheText.textContent = "Nefes ver...";
+            } else {
+                breatheText.textContent = "Nefes al...";
+            }
+        }, 2500);
+
+        // Web Audio API ile Ninni Çalma
+        let audioCtx = null;
+        let isLullabyPlaying = false;
+        let melodyInterval = null;
+
+        function playLullaby() {
+            const btn = document.getElementById('btn-lullaby');
+            
+            if (isLullabyPlaying) {
+                // Durdur
+                clearInterval(melodyInterval);
+                isLullabyPlaying = false;
+                btn.textContent = "🎵 Melodiyi Başlat";
+                btn.className = "mt-3 w-full py-2 bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-bold text-xs rounded-xl shadow-md hover:scale-105 active:scale-95 transition-all";
+                return;
+            }
+
+            // Başlat
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            isLullabyPlaying = true;
+            btn.textContent = "⏹ Melodiyi Durdur";
+            btn.className = "mt-3 w-full py-2 bg-slate-700 text-slate-200 font-bold text-xs rounded-xl shadow-md hover:scale-105 active:scale-95 transition-all";
+
+            // Yumuşacık uyku melodisi notaları (Pentatonik yumuşak sesler)
+            const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25]; // C4, D4, E4, G4, A4, C5
+            let beat = 0;
+
+            melodyInterval = setInterval(() => {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                // Her vuruşta tatlı bir rüya notası çal
+                const note = notes[Math.floor(Math.random() * notes.length)];
+                playTone(note, 1.2); // Uzun yankılanan tatlı notalar
+                
+                // Arada bir arka plan akoru ekle
+                if (beat % 4 === 0) {
+                    playTone(notes[0] / 2, 2.0, 0.05); // Alt frekansta yumuşak bir bas tınısı
+                    playTone(notes[2], 2.0, 0.05);
+                }
+                beat++;
+            }, 1000);
+        }
+
+        // Yumuşak Sinüs Dalgası Sesi Çıkarma Fonksiyonu
+        function playTone(freq, duration, customVolume = 0.1) {
+            if (!audioCtx) return;
+
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc.type = 'sine'; // En saf ve yumuşak dalga şekli
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            // Ses yumuşayarak bitsin (Sarsıntı yapmasın)
+            gainNode.gain.setValueAtTime(customVolume, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        // Dilek Tutma Sistemi
+        function sendWish() {
+            const input = document.getElementById('wish-input');
+            const wishText = input.value.trim();
+            
+            if (wishText === "") {
+                showToast("Boş bir yıldız gönderemezsin! Lütfen sevimli bir dilek yaz 🌟");
+                return;
+            }
+
+            // Yıldızı ekrana ekleme animasyonu
+            const wishStar = document.createElement('div');
+            wishStar.className = 'fixed text-yellow-200 pointer-events-none z-50 text-2xl transition-all duration-[4000ms] ease-out';
+            wishStar.innerHTML = '⭐';
+            // Sayfanın ortasından başla
+            wishStar.style.left = '50vw';
+            wishStar.style.top = '70vh';
+            
+            document.body.appendChild(wishStar);
+
+            // Yukarı süzülme efekti
+            setTimeout(() => {
+                wishStar.style.transform = `translate(${(Math.random() - 0.5) * 200}px, -110vh) scale(0.1)`;
+                wishStar.style.opacity = '0';
+            }, 50);
+
+            // 4 saniye sonra yıldızı sil
+            setTimeout(() => {
+                wishStar.remove();
+            }, 4100);
+
+            // Başarı bildirimi
+            showToast(`" ${wishText} " dileğin yıldızlara ulaştı! 💫`);
+            input.value = ""; // Alanı temizle
+        }
+
+        // Sevimli Toast Bildirimi
+        function showToast(message) {
+            const toast = document.getElementById('wish-toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
